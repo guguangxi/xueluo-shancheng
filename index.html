@@ -33,6 +33,13 @@
       overflow-x: hidden;
     }
 
+    a.src-link {
+      color: #f6ce82;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.src-link:hover { color: #fff; }
+
     /* ==================== 欢迎界面 ==================== */
     #welcomeScreen {
       position: fixed;
@@ -807,6 +814,15 @@
       font-size: 14px;
     }
 
+    .src-list {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .src-list li {
+      margin-bottom: 10px;
+      color: #e8e0d0;
+    }
+
     @media (max-width: 980px) {
       .exhibit-main { grid-template-columns: 1fr; padding: 14px; }
       .chapter-tabs { grid-template-columns: 1fr 1fr; }
@@ -818,7 +834,7 @@
 </head>
 <body>
 
-  <!-- ==================== 欢迎界面（纯文字与版式导览，无图片） ==================== -->
+  <!-- ==================== 欢迎界面 ==================== -->
   <section id="welcomeScreen" aria-label="欢迎界面">
     <div class="welcome-card">
       <div class="welcome-kicker">
@@ -839,7 +855,7 @@
         </div>
         <div class="wh-item">
           <strong>1945 · 山城赠词</strong>
-          <span>信笺本与纪念册本两份手迹脉络，曹立庵连夜治印。</span>
+          <span>赠孙俍工一幅横轴，并两次书赠柳亚子（信笺本、纪念册本）。</span>
         </div>
         <div class="wh-item">
           <strong>1945 · 报端接力</strong>
@@ -861,10 +877,10 @@
       </div>
       <div class="nav-actions">
         <button class="btn" onclick="showWelcome()">返回扉页</button>
-        <button class="btn" onclick="openModal('compareModal')">两份手迹对比</button>
+        <button class="btn" onclick="openModal('compareModal')">两份赠柳手迹对比</button>
         <button class="btn" onclick="openModal('editionModal')">报刊字句对照</button>
         <button class="btn" onclick="openModal('poemModal')">全词与上下阕解析</button>
-        <button class="btn" onclick="openModal('mythsModal')">常见误读辨析</button>
+        <button class="btn" onclick="openModal('mythsModal')">误读与争议辨析</button>
         <button class="btn" onclick="openModal('quizModal')">线索自测</button>
         <button class="btn" onclick="openModal('sourcesModal')">史料出处</button>
         <button class="btn primary" onclick="openModal('interactModal')">现场共鸣</button>
@@ -960,9 +976,9 @@
         <tbody>
           <tr>
             <td><strong>1945年10月24—25日</strong><br/>① 联展与特刊</td>
-            <td>重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头。</td>
-            <td>展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作、跋文。</td>
-            <td>手稿与抄件在文人圈传看，柳亚子跋文称其“千古绝唱”，但此时尚未在公共报纸公开发表原词。</td>
+            <td>重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头八字。</td>
+            <td>展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作；原词是否同场展出存在史料分歧。</td>
+            <td>一种说法称柳亚子将毛词手稿与和词一并展出；尹瘦石之子尹汉胤则回忆周恩来在开幕前阻止展出原词，重庆联展仅展出柳亚子和词。</td>
           </tr>
           <tr>
             <td><strong>1945年11月11日</strong><br/>② 《新华日报》第四版</td>
@@ -991,11 +1007,12 @@
     </div>
   </div>
 
-  <!-- ==================== 弹窗：两份手迹对比 ==================== -->
+  <!-- ==================== 弹窗：两份赠柳手迹对比 ==================== -->
   <div class="modal-bg" id="compareModal">
     <div class="modal-panel">
       <button class="close-btn" onclick="closeModal('compareModal')">关闭 ✕</button>
       <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">1945年毛泽东赠柳亚子两份手迹对比</h3>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">注：在重庆期间毛泽东还于9月6日赠给孙俍工一幅手书横轴，因此目前已知至少有三幅相关手迹。</p>
       <div class="two-col">
         <div class="paper-box">
           <h4>第一份：十八集团军重庆办事处信笺本</h4>
@@ -1035,11 +1052,11 @@
     </div>
   </div>
 
-  <!-- ==================== 弹窗：常见误读辨析 ==================== -->
+  <!-- ==================== 弹窗：常见误读与史料争议辨析 ==================== -->
   <div class="modal-bg" id="mythsModal">
     <div class="modal-panel" style="max-width:840px;">
       <button class="close-btn" onclick="closeModal('mythsModal')">关闭 ✕</button>
-      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">常见史实误读点开辨析</h3>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">常见史实误读与争议点辨析</h3>
       <div class="myth-item open" onclick="this.classList.toggle('open')">
         <div class="myth-q">
           <span>误读一：1945年11月11日《新华日报》就已经刊登了《沁园春·雪》原词？</span>
@@ -1051,11 +1068,11 @@
       </div>
       <div class="myth-item" onclick="this.classList.toggle('open')">
         <div class="myth-q">
-          <span>误读二：毛泽东在重庆送给柳亚子的手迹只有一份？</span>
+          <span>误读二：毛泽东在重庆只写了两幅《沁园春·雪》，且柳亚子是第一个得到墨迹的人？</span>
           <span>▾</span>
         </div>
         <div class="myth-a">
-          <strong>辨析：</strong>共有两份重要手迹脉络：一份在十八集团军重庆办事处信笺上（无款无印，后柳亚子跋赠尹瘦石）；另一份在柳亚子纪念册上（有上款、落款与曹立庵治印，现藏中央档案馆）。
+          <strong>辨析：</strong>不准确。1945年9月6日，毛泽东拜访曾给自己讲课的<strong>孙俍工</strong>并赠出一幅手书横轴；之后又两次书赠柳亚子（信笺本、纪念册本），因此至少有三幅手迹，首个得到墨迹的是孙俍工。
         </div>
       </div>
       <div class="myth-item" onclick="this.classList.toggle('open')">
@@ -1065,6 +1082,15 @@
         </div>
         <div class="myth-a">
           <strong>辨析：</strong>不是照片，而是画家尹瘦石在红岩村现场写生40分钟绘成的<strong>水墨肖像画作</strong>。
+        </div>
+      </div>
+      <div class="myth-item" onclick="this.classList.toggle('open')">
+        <div class="myth-q">
+          <span>争议点：《柳诗尹画联展》上到底有没有公开展出毛泽东原词？</span>
+          <span>▾</span>
+        </div>
+        <div class="myth-a">
+          <strong>两说并存：</strong>中央党史和文献研究院与重庆党史网采用“柳亚子把毛泽东手稿和和词公开展出”的说法；而尹瘦石之子尹汉胤据其父日记、自订年谱及家藏材料回忆，<strong>周恩来在开幕前阻止展出毛泽东原词，重庆联展只展出了柳亚子的和词</strong>，原词后来才在华北联大小型展览中展出。本展对此保持并列呈现，不作单一定论。
         </div>
       </div>
     </div>
@@ -1105,11 +1131,20 @@
   <div class="modal-bg" id="sourcesModal">
     <div class="modal-panel">
       <button class="close-btn" onclick="closeModal('sourcesModal')">关闭 ✕</button>
-      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">历史资料来源与呈现说明</h3>
-      <div style="font-size:14.5px; color:#e8e0d0; margin-top:14px; line-height:1.85;">
-        <p><strong>主要史料与馆藏参考：</strong>中央档案馆、中国近现代新闻出版博物馆与《新民晚报》报史馆、重庆市档案馆与国家图书馆、北京画院与重庆红岩革命历史博物馆。</p>
-        <p style="margin-top:12px;"><strong>呈现说明：</strong>本展采用纯文字史料与矢量版式重构呈现，不加载外部图片，严格区分“1936年创作”与“1945年传播”，区分“柳亚子和词首刊（11月11日）”与“毛泽东原词公开发表（11月14日）”，区分“画家水墨写生”与“历史摄影”。</p>
-      </div>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">历史资料来源与具体篇目</h3>
+      <ul class="src-list">
+        <li><strong>创作时间、赠词与重庆谈判：</strong>《毛泽东年谱（1893—1949）》、《毛泽东书信选集》（1945年10月7日致柳亚子信）；中央档案馆馆藏柳亚子纪念册本原件。</li>
+        <li><strong>孙俍工首获手书横轴：</strong>汪建新文章，载中央党史和文献研究院网站（<a class="src-link" href="https://www.dswxyjy.org.cn/BIG5/n1/2019/0228/c423725-30943409.html" target="_blank" rel="noopener">查看原文</a>）。</li>
+        <li><strong>《柳诗尹画联展特刊》八字刊头：</strong>中国作家网相关记述（<a class="src-link" href="http://www.chinawriter.com.cn/bk/2015-11-04/83584.html" target="_blank" rel="noopener">查看原文</a>）。</li>
+        <li><strong>联展是否展出原词之两种说法：</strong>
+          <br/>① 展出原词说：中央党史和文献研究院、重庆党史网（<a class="src-link" href="http://www.redsa.com.cn/site/article/1270700658905669632/web/content_1270700658905669632.htm" target="_blank" rel="noopener">重庆党史网文章</a>）。
+          <br/>② 仅展和词说：尹汉胤《父亲的收藏》（<a class="src-link" href="http://www.chinawriter.com.cn/n1/2017/0724/c404006-29423058.html" target="_blank" rel="noopener">中国作家网</a>）及《新民晚报》回忆文章（<a class="src-link" href="https://wap.xinmin.cn/content/31799280.html" target="_blank" rel="noopener">查看原文</a>）。
+        </li>
+        <li><strong>报刊刊载与异文核对：</strong>1945年11月11日《新华日报》第四版；1945年11月14日《新民报·晚刊》第二版《西方夜谭》；1945年11月28日《大公报》并刊版面（参考中国近现代新闻出版博物馆、《新民晚报》报史资料、重庆市档案馆、国家图书馆）。</li>
+      </ul>
+      <p style="margin-top:14px; font-size:13.5px; color:var(--text-muted);">
+        <strong>呈现说明：</strong>本展采用纯文字史料与矢量版式重构呈现，区分“1936年创作”与“1945年传播”，区分“柳亚子和词首刊（11月11日）”与“毛泽东原词公开发表（11月14日）”，并对联展是否展出原词保留两说并存。
+      </p>
     </div>
   </div>
 
@@ -1153,8 +1188,8 @@
         chIdx: 2,
         nodeIdx: 0,
         title: "① 10月24—25日 · 《柳诗尹画联展》与特刊",
-        layout: "版面与展陈细节：重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头，展厅陈列尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作。",
-        diff: "字句与文本对比：词作尚处手稿与文人传看阶段，柳亚子跋文称其“千古绝唱”，尚未经报端正式公开发表。"
+        layout: "版面与展陈细节：重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头八字，展厅陈列尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作。",
+        diff: "史料分歧提示：关于毛泽东原词手稿是否同场公开展出，史料存在分歧——一说柳亚子一并展出，尹瘦石之子尹汉胤则回忆周恩来开幕前阻止展出原词、仅展出柳亚子和词。"
       },
       {
         chIdx: 2,
@@ -1197,14 +1232,14 @@
           title: "一首词来到重庆",
           coord: "1945年8月—10月 · 雾都重庆",
           question: "九年之后，当写词人飞抵重庆谈判，这首旧作如何成为老友重逢与文人雅集的信物？",
-          story: "1945年8月28日，毛泽东赴重庆谈判。9月6日，他拜访长沙一师旧师孙俍工并出示《沁园春·雪》横轴，同日午宴上于右任亦曾品评结句。在重庆期间，毛泽东与阔别十九年的柳亚子重逢并应其“索句”抄赠此词：第一份写在十八集团军办事处信笺上（无款无印，后柳亚子作长跋转赠尹瘦石），第二份重书于柳亚子纪念册（补题上款、署名，并钤曹立庵连夜刻制的两方印章）。",
+          story: "1945年8月28日，毛泽东赴重庆谈判。9月6日，他拜访曾给自己讲课的孙俍工，并赠送手书《沁园春·雪》横轴（首个得到手书墨迹的是孙俍工），同日午宴上于右任亦曾品评结句。在重庆期间，毛泽东与阔别十九年的柳亚子重逢并应其“索句”两次抄赠此词：第一份写在十八集团军办事处信笺上（无款无印，后柳亚子作长跋转赠尹瘦石），第二份重书于柳亚子纪念册（补题上款、署名，并钤曹立庵连夜刻制的两方印章）。",
           nodes: [
             {
               date: "1945年9月6日—10月",
-              label: "初示旧友与信笺本第一份手迹",
+              label: "赠孙俍工横轴与信笺本手迹",
               artId: "aLetter",
-              summary: "9月6日携横轴访孙俍工，同日午宴于右任品评词句；10月书赠柳亚子的第一份手迹写在“第十八集团军重庆办事处”信笺上，无上下款与印章，后柳亚子作跋转赠尹瘦石。",
-              source: "《毛泽东年谱》；1945年10月7日致柳亚子信"
+              summary: "9月6日拜访曾给自己讲课的孙俍工并赠送手书横轴，同日午宴于右任品评词句；10月书赠柳亚子的第一份手迹写在“第十八集团军重庆办事处”信笺上，无上下款与印章，后柳亚子作跋转赠尹瘦石。",
+              source: "《毛泽东年谱》；1945年10月7日致柳亚子信；汪建新文章（中央党史和文献研究院）"
             },
             {
               date: "1945年10月",
@@ -1221,14 +1256,14 @@
           title: "从赠词到传播",
           coord: "1945年10月24日—11月14日 · 展厅与报端",
           question: "一首原本只在少数友人间传阅的手稿，是如何一步步走上重庆报纸版面的？",
-          story: "10月24日《柳诗尹画联展》在重庆七星岗中苏文化协会预展、25日正式开幕，联展特刊由毛泽东题写刊头；11月11日《新华日报》第四版率先刊登柳亚子和词（未刊原词）；三天后的11月14日，《新民报·晚刊》编辑吴祖光将三份传抄稿校勘后，以《毛词·沁园春》为题首次公开发表原作。",
+          story: "10月24日《柳诗尹画联展》在重庆七星岗中苏文化协会预展、25日正式开幕，联展特刊由毛泽东题写刊头八字（关于原词是否在联展同场展出，史料存在分歧）；11月11日《新华日报》第四版率先刊登柳亚子和词（未刊原词）；三天后的11月14日，《新民报·晚刊》编辑吴祖光将三份传抄稿校勘后，以《毛词·沁园春》为题首次公开发表原作。",
           nodes: [
             {
               date: "1945年10月24日—25日",
               label: "《柳诗尹画联展》与特刊",
               artId: "aExhibit",
-              summary: "在重庆中苏文化协会举办，展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子和词，《新华日报》出特刊并由毛泽东亲题刊头。",
-              source: "北京画院尹瘦石档案；重庆党史网"
+              summary: "在重庆中苏文化协会举办，展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作，《新华日报》出特刊并由毛泽东亲题刊头八字。关于毛泽东原词是否在联展展出，中央党史和文献研究院/重庆党史网载为展出，尹瘦石之子尹汉胤则回忆周恩来开幕前阻止展出原词、仅展出柳和词。",
+              source: "中国作家网（特刊八字）；重庆党史网；尹汉胤《父亲的收藏》及《新民晚报》"
             },
             {
               date: "1945年11月11日",
@@ -1356,10 +1391,10 @@
         aExhibit: {
           kind: "展览历史文献组合解析",
           title: "《柳诗尹画联展特刊》刊头与《毛主席画像》史料",
-          source: "北京画院 / 重庆中国三峡博物馆",
-          desc: "1945年10月24日联展在重庆七星岗中苏文化协会预展，《新华日报》出版特刊并由毛泽东亲笔题写刊头；展厅展出尹瘦石红岩村写生《毛主席画像》及柳亚子和词。",
+          source: "北京画院 / 中国作家网 / 重庆党史网",
+          desc: "1945年10月24日联展在重庆七星岗中苏文化协会预展，《新华日报》出版特刊并由毛泽东亲笔题写刊头八字；关于原词是否同场展出，史料存在分歧。",
           pins: [
-            { x: 50, y: 20, t: "毛泽东亲题“柳诗尹画联展特刊”刊头", d: "《新华日报》为联展出版特刊，刊头七字由毛泽东亲笔题写。" },
+            { x: 50, y: 20, t: "毛泽东亲题“柳诗尹画联展特刊”刊头", d: "《新华日报》为联展出版特刊，刊头八字（柳、诗、尹、画、联、展、特、刊）由毛泽东亲笔题写。" },
             { x: 32, y: 62, t: "尹瘦石水墨写生《毛主席画像》", d: "1945年10月5日尹瘦石在红岩村耗时40分钟写生绘成（水墨肖像画作），柳亚子题七律赞颂。" }
           ],
           svg: () => `
@@ -1372,16 +1407,18 @@
               <text x="166" y="150" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">尹瘦石绘《毛主席画像》</text>
               <text x="166" y="172" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#8f231d">[1945.10.5 红岩村写生原作]</text>
               <text x="64" y="210" font-family="serif" font-size="12.5" fill="#3a322a">柳亚子题七律：</text>
-              <text x="64" y="234" font-family="serif" font-size="12.5" fill="#3a322a">“恩马堂堂列斯健，人间又见此头颅。</text>
+              <text x="64" y="234" font-family="serif" font-size="12.5" fill="#3a322a">“马克思堂堂列宁健，人间又见此头颅。</text>
               <text x="64" y="256" font-family="serif" font-size="12.5" fill="#3a322a">鸾翔凤翥君堪喜，骥尾骖随我敢吁。</text>
               <text x="64" y="278" font-family="serif" font-size="12.5" fill="#3a322a">岳峙渊渟真磊落，天心民意要同符。</text>
               <text x="64" y="300" font-family="serif" font-size="12.5" fill="#3a322a">双江会合巴渝地，听取欢虞万众呼。”</text>
               <rect x="305" y="120" width="250" height="278" fill="#e4d6be" stroke="#7a6b58"/>
-              <text x="430" y="150" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">展厅与特刊背景</text>
-              <text x="325" y="190" font-family="serif" font-size="12.5" fill="#1f1b18">● 地点：重庆七星岗中苏文化协会</text>
-              <text x="325" y="216" font-family="serif" font-size="12.5" fill="#1f1b18">● 时间：1945年10月24日预展、25日开幕</text>
-              <text x="325" y="250" font-family="serif" font-size="12.5" fill="#8f231d">画展将诗、书、画结合，使《沁园春·雪》</text>
-              <text x="325" y="272" font-family="serif" font-size="12.5" fill="#8f231d">在山城文化界进一步传开。</text>
+              <text x="430" y="150" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">展厅与史料分歧说明</text>
+              <text x="320" y="190" font-family="serif" font-size="12" fill="#1f1b18">● 地点：重庆七星岗中苏文化协会</text>
+              <text x="320" y="216" font-family="serif" font-size="12" fill="#1f1b18">● 时间：1945.10.24预展、25开幕</text>
+              <text x="320" y="252" font-family="serif" font-size="12" font-weight="bold" fill="#8f231d">原词是否同场展出（两说并存）：</text>
+              <text x="320" y="276" font-family="sans-serif" font-size="11.2" fill="#3a322a">① 党史部门多载一并展出；</text>
+              <text x="320" y="298" font-family="sans-serif" font-size="11.2" fill="#3a322a">② 尹汉胤据家藏史料回忆称周恩来</text>
+              <text x="320" y="318" font-family="sans-serif" font-size="11.2" fill="#3a322a">开幕前阻止展出，仅展柳亚子和词。</text>
             </svg>`
         },
         aXinhua: {
@@ -1451,7 +1488,7 @@
           kind: "传播路径与时代反响解析图",
           title: "1945年11月28日《大公报》并刊与重庆词坛传播图谱",
           source: "中国国家图书馆 / 人民网党史文献库",
-          desc: "从私人手稿到展厅陈列，再到报刊接力与《大公报》并刊，引发50余首和词与时代热议。",
+          desc: "从私人手稿到展厅陈列（原词是否展出存分歧），再到报刊接力与《大公报》并刊，引发50余首和词与时代热议。",
           pins: [
             { x: 30, y: 42, t: "《大公报》11月28日并刊", d: "将毛词与柳和词并排刊载，扩大了传播范围与影响力。" },
             { x: 72, y: 58, t: "词坛唱和逾50首", d: "重庆及各地报刊涌现和词逾50首、评论近20篇，成为1945年冬引人注目的文化现象。" }
@@ -1464,8 +1501,8 @@
               <text x="55" y="114" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">① 1936.2 陕北窑洞私人创作</text>
               <text x="55" y="138" font-family="sans-serif" font-size="11.5" fill="#3a322a">秘藏九年，未向外界公开</text>
               <rect x="320" y="85" width="240" height="72" rx="4" fill="#e4d6be" stroke="#6e5d49"/>
-              <text x="335" y="114" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">② 1945.9—10 重庆抄赠与联展</text>
-              <text x="335" y="138" font-family="sans-serif" font-size="11.5" fill="#3a322a">赠孙俍工、柳亚子两份手迹，联展公开</text>
+              <text x="335" y="114" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">② 1945.9—10 重庆赠词与联展</text>
+              <text x="335" y="138" font-family="sans-serif" font-size="11" fill="#3a322a">赠孙俍工一幅，并两次书赠柳亚子</text>
               <rect x="40" y="200" width="240" height="82" rx="4" fill="#e4d6be" stroke="#6e5d49"/>
               <text x="55" y="228" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">③ 1945.11.11—14 报刊接力</text>
               <text x="55" y="250" font-family="sans-serif" font-size="11.5" fill="#3a322a">《新华日报》发柳和词 →《新民报》首刊原作</text>
@@ -1482,14 +1519,14 @@
           name: "毛泽东",
           years: "1893—1976",
           role: "作者 · 1945年赴渝谈判",
-          desc: "1936年2月在清涧袁家沟窑洞写下《沁园春·雪》，秘藏九年；1945年赴重庆谈判期间先后向孙俍工、柳亚子出示或抄赠此词。",
+          desc: "1936年2月在清涧袁家沟窑洞写下《沁园春·雪》，秘藏九年；1945年赴重庆谈判期间赠孙俍工一幅横轴，并两次书赠柳亚子。",
           quote: "“初到陕北看见大雪时，填过一首词，似与先生诗格略近，录呈审正。”（1945年10月7日致柳亚子信）"
         },
         {
           name: "柳亚子",
           years: "1887—1958",
           role: "南社代表人物 · 赠词与和词推手",
-          desc: "1945年在重庆与毛泽东重逢并索词，求得两份手迹、邀曹立庵治印，并在《柳诗尹画联展》展出原词、填和词交《新华日报》刊发。",
+          desc: "1945年在重庆与毛泽东重逢并索词，求得两份手迹、邀曹立庵治印，填和词交《新华日报》刊发；关于其是否在《柳诗尹画联展》展出原词，史料记载有分歧。",
           quote: "“毛润之一阕，余推为千古绝唱。虽东坡、幼安，犹瞠乎其后……”（1945年10月21日跋文）"
         },
         {
@@ -1514,8 +1551,8 @@
     let activeArt = "a1936";
     let personIdx = 0;
 
-    let words = JSON.parse(sessionStorage.getItem("xlsc_v9_words") || "{}");
-    let votes = JSON.parse(sessionStorage.getItem("xlsc_v9_votes") || '{"赠词雅谊":0,"和词唱和":0,"诗画联展":0,"报刊发表":0}');
+    let words = JSON.parse(sessionStorage.getItem("xlsc_v10_words") || "{}");
+    let votes = JSON.parse(sessionStorage.getItem("xlsc_v10_votes") || '{"赠词雅谊":0,"和词唱和":0,"诗画联展":0,"报刊发表":0}');
 
     function selectRelayStep(stepIdx, shouldJump) {
       document.querySelectorAll(".relay-step").forEach((b, i) => b.classList.toggle("active", i === stepIdx));
@@ -1686,7 +1723,7 @@
 
     function quickWord(w) {
       words[w] = (words[w] || 0) + 1;
-      sessionStorage.setItem("xlsc_v9_words", JSON.stringify(words));
+      sessionStorage.setItem("xlsc_v10_words", JSON.stringify(words));
       renderPoll();
     }
 
@@ -1700,15 +1737,15 @@
 
     function voteOpt(opt) {
       votes[opt] = (votes[opt] || 0) + 1;
-      sessionStorage.setItem("xlsc_v9_votes", JSON.stringify(votes));
+      sessionStorage.setItem("xlsc_v10_votes", JSON.stringify(votes));
       renderPoll();
     }
 
     function resetPoll() {
       words = {};
       votes = {"赠词雅谊":0,"和词唱和":0,"诗画联展":0,"报刊发表":0};
-      sessionStorage.removeItem("xlsc_v9_words");
-      sessionStorage.removeItem("xlsc_v9_votes");
+      sessionStorage.removeItem("xlsc_v10_words");
+      sessionStorage.removeItem("xlsc_v10_votes");
       renderPoll();
     }
 
