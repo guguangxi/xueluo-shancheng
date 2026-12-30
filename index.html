@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《雪落山城》——一首词背后的1945</title>
+  <style>
+    :root {
+      --bg-void: #0e0d0c;
+      --bg-surface: #181614;
+      --paper-cream: #f4ece0;
+      --ink-primary: #1f1b18;
+      --ink-secondary: #53493f;
+      --cinnabar: #8f231d;
+      --cinnabar-bright: #b8322a;
+      --ochre-gold: #c9a15c;
+      --text-main: #f2eadc;
+      --text-muted: #b5a998;
+      --line-soft: rgba(244, 236, 224, 0.16);
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==================== 欢迎界面 ==================== */
+    #welcomeScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(143, 35, 29, 0.24), transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(194, 155, 89, 0.14), transparent 52%),
+        linear-gradient(160deg, #0d0c0b 0%, #171412 55%, #100f0e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow-y: auto;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #welcomeScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      max-width: 860px;
+      width: 100%;
+      border: 1px solid rgba(201, 161, 92, 0.38);
+      background: rgba(24, 22, 20, 0.96);
+      padding: 40px 44px;
+      border-radius: 4px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .welcome-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--ochre-gold);
+    }
+
+    .seal-badge {
+      background: var(--cinnabar);
+      color: var(--paper-cream);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 10px;
+      letter-spacing: 2px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .welcome-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.8vw, 48px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--paper-cream);
+      line-height: 1.22;
+    }
+
+    .welcome-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--ochre-gold);
+      margin-top: 8px;
+      margin-bottom: 22px;
+    }
+
+    .welcome-thesis {
+      border-left: 3px solid var(--cinnabar-bright);
+      padding: 14px 20px;
+      background: rgba(143, 35, 29, 0.14);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--paper-cream);
+      margin-bottom: 22px;
+    }
+
+    .welcome-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .wh-item {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      padding: 14px 16px;
+    }
+
+    .wh-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ochre-gold);
+      margin-bottom: 6px;
+    }
+
+    .wh-item span {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .enter-btn {
+      background: var(--cinnabar);
+      color: var(--paper-cream);
+      border: 1px solid var(--cinnabar-bright);
+      padding: 12px 30px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .enter-btn:hover { background: var(--cinnabar-bright); }
+
+    /* ==================== 主展厅顶部与时间轴 ==================== */
+    header {
+      background: rgba(14, 13, 12, 0.95);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 14px 26px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group h1 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-group .tag {
+      font-size: 13.5px;
+      color: var(--ochre-gold);
+      font-family: var(--font-serif);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: rgba(244, 236, 224, 0.06);
+      border: 1px solid var(--line-soft);
+      color: var(--text-main);
+      padding: 7px 13px;
+      font-size: 13.5px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--ochre-gold);
+      background: rgba(244, 236, 224, 0.13);
+    }
+
+    .btn.primary {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar-bright);
+      font-weight: 600;
+    }
+
+    .chapter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .ch-tab {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line-soft);
+      padding: 10px 14px;
+      text-align: left;
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ch-tab.active {
+      background: rgba(143, 35, 29, 0.24);
+      border-color: var(--cinnabar-bright);
+    }
+
+    .ch-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 3px;
+      background: var(--cinnabar-bright);
+    }
+
+    .ch-tab .meta {
+      font-size: 12px;
+      color: var(--ochre-gold);
+      display: block;
+    }
+
+    .ch-tab .name {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--paper-cream);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ==================== 主体双栏展区 ==================== */
+    .exhibit-main {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 22px;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 22px 26px 36px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .viewer-top {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(0, 0, 0, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .viewer-top .kind {
+      font-size: 13.5px;
+      color: var(--ochre-gold);
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .viewer-controls { display: flex; gap: 8px; }
+
+    .stage-area {
+      background: #0b0a09;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+    }
+
+    .sheet-container {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      aspect-ratio: 4 / 3;
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+      border: 1px solid #8a7863;
+      overflow: hidden;
+    }
+
+    .pin {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--cinnabar);
+      color: #fff;
+      border: 2px solid var(--paper-cream);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+    }
+
+    .pin.active {
+      background: var(--ink-primary);
+      border-color: var(--ochre-gold);
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+
+    .detail-strip {
+      padding: 15px 20px;
+      background: rgba(143, 35, 29, 0.14);
+      border-top: 1px solid rgba(184, 50, 42, 0.32);
+      min-height: 90px;
+    }
+
+    .detail-strip h4 {
+      font-size: 15px;
+      color: #f6ce82;
+      margin-bottom: 5px;
+    }
+
+    .detail-strip p {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--paper-cream);
+    }
+
+    .sheet-foot {
+      padding: 12px 20px;
+      background: #141210;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .box-pad { padding: 20px 22px; }
+
+    .q-banner {
+      border-left: 4px solid var(--cinnabar-bright);
+      background: linear-gradient(90deg, rgba(143, 35, 29, 0.18) 0%, rgba(24, 22, 20, 0.96) 100%);
+    }
+
+    .q-banner .coord {
+      font-size: 12.5px;
+      color: var(--ochre-gold);
+      margin-bottom: 5px;
+    }
+
+    .q-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      line-height: 1.58;
+      color: var(--paper-cream);
+    }
+
+    .relay-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .relay-step {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      padding: 9px 11px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .relay-step:hover, .relay-step.active {
+      border-color: var(--ochre-gold);
+      background: rgba(194, 155, 89, 0.17);
+    }
+
+    .relay-step small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ochre-gold);
+    }
+
+    .relay-step strong {
+      display: block;
+      font-size: 13.5px;
+      font-family: var(--font-serif);
+      margin-top: 3px;
+    }
+
+    .relay-detail-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(201, 161, 92, 0.3);
+      border-radius: 3px;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--paper-cream);
+    }
+
+    .relay-detail-box .r-meta {
+      color: #f6ce82;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .relay-detail-box .r-diff {
+      color: #eadbc0;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(244, 236, 224, 0.18);
+    }
+
+    .sub-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sub-heading {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ochre-gold);
+      font-weight: 600;
+    }
+
+    .copy-tip {
+      font-size: 12.5px;
+      color: #9fd39c;
+      min-height: 18px;
+    }
+
+    .node-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .node-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-soft);
+      color: #e2d8c7;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .node-btn.active {
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .story-para {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #efe7d8;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .fact-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 3px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .fact-box strong { font-size: 14.5px; color: #f6ce82; }
+
+    .fact-box .src {
+      display: block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--ochre-gold);
+    }
+
+    .person-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .person-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-soft);
+      color: var(--paper-cream);
+      padding: 9px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+    }
+
+    .person-btn.active {
+      border-color: var(--ochre-gold);
+      background: rgba(201, 161, 92, 0.2);
+      font-weight: 700;
+    }
+
+    .person-card {
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      padding: 16px 18px;
+      border-radius: 3px;
+      font-size: 14.5px;
+      line-height: 1.78;
+    }
+
+    .person-card .p-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px dashed #9e8f7c;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .person-card blockquote {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 3px solid var(--cinnabar);
+      font-family: var(--font-serif);
+      color: #463b30;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    /* ==================== 弹窗 ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 5, 5, 0.88);
+      z-index: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--ochre-gold);
+      border-radius: 4px;
+      max-width: 1040px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      font-size: 14.5px;
+      line-height: 1.78;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--cinnabar);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      font-size: 13px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .paper-box {
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      padding: 18px;
+      border-radius: 3px;
+      font-size: 14.5px;
+      line-height: 1.78;
+    }
+
+    .paper-box h4 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--cinnabar);
+      border-bottom: 1px solid #b8a996;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+    }
+
+    .paper-box ul { padding-left: 20px; }
+    .paper-box li { margin-bottom: 8px; }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid #b8a996;
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.cmp-table th {
+      background: #e6d7be;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--cinnabar);
+    }
+
+    .myth-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      padding: 13px 16px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .myth-q {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: #f6ce82;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .myth-a {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-soft);
+      font-size: 14.5px;
+      color: var(--paper-cream);
+    }
+
+    .myth-item.open .myth-a { display: block; }
+
+    .quiz-q-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: #f6ce82;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line-soft);
+      color: var(--paper-cream);
+      padding: 8px 12px;
+      margin-bottom: 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .quiz-opt-btn:hover { border-color: var(--ochre-gold); }
+    .quiz-opt-btn.correct { background: rgba(46, 125, 50, 0.35); border-color: #66bb6a; }
+    .quiz-opt-btn.wrong { background: rgba(184, 50, 42, 0.35); border-color: #ef5350; }
+
+    .cloud-area {
+      min-height: 140px;
+      background: var(--paper-cream);
+      color: var(--ink-primary);
+      border-radius: 3px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .preset-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      background: rgba(244, 236, 224, 0.08);
+      border: 1px solid var(--line-soft);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .vote-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      color: var(--text-main);
+      padding: 10px 13px;
+      margin-bottom: 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vote-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(143, 35, 29, 0.45);
+      transition: width 0.35s ease;
+    }
+
+    .vote-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .exhibit-main { grid-template-columns: 1fr; padding: 14px; }
+      .chapter-tabs { grid-template-columns: 1fr 1fr; }
+      .welcome-highlights, .two-col, .relay-strip { grid-template-columns: 1fr; }
+      .welcome-card { padding: 28px 20px; }
+      .person-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 欢迎界面（纯文字与版式导览，无图片） ==================== -->
+  <section id="welcomeScreen" aria-label="欢迎界面">
+    <div class="welcome-card">
+      <div class="welcome-kicker">
+        <span class="seal-badge">1936 · 1945</span>
+        <span>《沁园春·雪》与重庆谈判历史专题</span>
+      </div>
+      <h1 class="welcome-title">《雪落山城》</h1>
+      <div class="welcome-sub">一首词背后的1945</div>
+
+      <div class="welcome-thesis">
+        一首写于1936年陕北窑洞的词，为什么在1945年的重庆重新被看见？它又是如何从私人书斋走向公共报刊与时代舆论场的？
+      </div>
+
+      <div class="welcome-highlights">
+        <div class="wh-item">
+          <strong>1936 · 窑洞成词</strong>
+          <span>清涧袁家沟观雪填词，秘藏九年未向外界公开。</span>
+        </div>
+        <div class="wh-item">
+          <strong>1945 · 山城赠词</strong>
+          <span>信笺本与纪念册本两份手迹脉络，曹立庵连夜治印。</span>
+        </div>
+        <div class="wh-item">
+          <strong>1945 · 报端接力</strong>
+          <span>11月11日《新华日报》刊和词，11月14日《新民报》首刊原作。</span>
+        </div>
+      </div>
+
+      <button class="enter-btn" onclick="enterExhibition()">走进历史现场 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 主展厅顶部与时间轴 ==================== -->
+  <header>
+    <div class="top-bar">
+      <div class="brand-group">
+        <span class="seal-badge">雪落山城</span>
+        <h1>《雪落山城》——一首词背后的1945</h1>
+        <span class="tag">一首词，如何走进一座城市，又如何走进一个时代？</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" onclick="showWelcome()">返回扉页</button>
+        <button class="btn" onclick="openModal('compareModal')">两份手迹对比</button>
+        <button class="btn" onclick="openModal('editionModal')">报刊字句对照</button>
+        <button class="btn" onclick="openModal('poemModal')">全词与上下阕解析</button>
+        <button class="btn" onclick="openModal('mythsModal')">常见误读辨析</button>
+        <button class="btn" onclick="openModal('quizModal')">线索自测</button>
+        <button class="btn" onclick="openModal('sourcesModal')">史料出处</button>
+        <button class="btn primary" onclick="openModal('interactModal')">现场共鸣</button>
+      </div>
+    </div>
+    <nav class="chapter-tabs" id="chapterTabs"></nav>
+  </header>
+
+  <!-- ==================== 主体双栏展区 ==================== -->
+  <main class="exhibit-main">
+    <section class="panel">
+      <div class="viewer-top">
+        <span class="kind" id="stageKind">文献版式重构</span>
+        <div class="viewer-controls">
+          <button class="btn" onclick="resetPinSelection()">重置标注</button>
+          <button class="btn" onclick="openZoom()">放大检视</button>
+        </div>
+      </div>
+      <div class="stage-area">
+        <div class="sheet-container" id="sheetContainer"></div>
+      </div>
+      <div class="detail-strip" id="detailStrip">
+        <h4>史料细节</h4>
+        <p>点击图中红色编号，查看题款、印章、报刊版位与历史考证细节。</p>
+      </div>
+      <div class="sheet-foot">
+        <span id="footTitle">史料名称</span>
+        <span id="footSource">出处</span>
+      </div>
+    </section>
+
+    <section class="right-stack">
+      <div class="panel box-pad q-banner">
+        <div class="coord" id="coordText">时空坐标</div>
+        <h2 id="questionText">核心问题</h2>
+
+        <div class="relay-strip" aria-label="传播关键三步直达">
+          <button class="relay-step active" id="relayBtn0" onclick="selectRelayStep(0, true)">
+            <small>10月24—25日</small>
+            <strong>① 联展与特刊</strong>
+          </button>
+          <button class="relay-step" id="relayBtn1" onclick="selectRelayStep(1, true)">
+            <small>11月11日</small>
+            <strong>② 新华日报刊和词</strong>
+          </button>
+          <button class="relay-step" id="relayBtn2" onclick="selectRelayStep(2, true)">
+            <small>11月14日</small>
+            <strong>③ 新民报首刊原作</strong>
+          </button>
+        </div>
+        <div class="relay-detail-box" id="relayDetailBox"></div>
+      </div>
+
+      <div class="panel box-pad">
+        <div class="sub-head-row">
+          <span class="sub-heading">关键历史节点</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="copy-tip" id="copyTip"></span>
+            <button class="btn" onclick="copyCurrentNode()">复制节点纪要</button>
+          </div>
+        </div>
+        <div class="node-list" id="nodeList"></div>
+        <p class="story-para" id="storyPara"></p>
+        <div class="fact-box">
+          <strong id="factHeading">节点纪事</strong>
+          <p id="factBody" style="margin-top:6px; color:#e5dccb;"></p>
+          <span class="src" id="factSource">史料依据：</span>
+        </div>
+      </div>
+
+      <div class="panel box-pad">
+        <div class="sub-heading"><span>人物关联</span></div>
+        <div class="person-tabs" id="personTabs"></div>
+        <div class="person-card" id="personCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 弹窗：报刊字句对照 ==================== -->
+  <div class="modal-bg" id="editionModal">
+    <div class="modal-panel">
+      <button class="close-btn" onclick="closeModal('editionModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">传播关键三步：报刊版面细节与字句对比</h3>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th style="width:17%;">时间与节点</th>
+            <th style="width:24%;">版面与载体细节</th>
+            <th style="width:27%;">刊载内容与题名</th>
+            <th style="width:32%;">字句与文本对比说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1945年10月24—25日</strong><br/>① 联展与特刊</td>
+            <td>重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头。</td>
+            <td>展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作、跋文。</td>
+            <td>手稿与抄件在文人圈传看，柳亚子跋文称其“千古绝唱”，但此时尚未在公共报纸公开发表原词。</td>
+          </tr>
+          <tr>
+            <td><strong>1945年11月11日</strong><br/>② 《新华日报》第四版</td>
+            <td>《新华日报》第四版版面；因未获毛泽东本人同意，未刊登原词。</td>
+            <td>发表柳亚子《沁园春·次韵毛润之初到陕北看大雪之作》（“廿载重逢，一阕新词，意共云飘……”）。</td>
+            <td>和词中写到“才华信美多娇，看千古词人共折腰”，以次韵和词先声夺人，引发读者强烈好奇。</td>
+          </tr>
+          <tr>
+            <td><strong>1945年11月14日</strong><br/>③ 《新民报·晚刊》第二版</td>
+            <td>《新民报·晚刊》第二版副刊《西方夜谭》（编辑吴祖光），配编者按语。</td>
+            <td>以《毛词·沁园春》为题首次公开发表原作，并附吴祖光编者按。</td>
+            <td>吴祖光汇集三份民间传抄稿校勘刊出，首发排印作<strong>“原驰腊象”</strong>、<strong>“红妆素裹”</strong>，与后来定稿“原驰蜡象”“红装素裹”存在字形差异。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：放大检视 ==================== -->
+  <div class="modal-bg" id="zoomModal">
+    <div class="modal-panel">
+      <button class="close-btn" onclick="closeModal('zoomModal')">关闭 ✕</button>
+      <h3 id="zoomTitle" style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:20px; margin-bottom:6px;"></h3>
+      <p id="zoomSub" style="font-size:14px; color:var(--text-muted); margin-bottom:14px;"></p>
+      <div id="zoomBody" style="background:var(--paper-cream); color:var(--ink-primary); padding:14px; border-radius:3px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：两份手迹对比 ==================== -->
+  <div class="modal-bg" id="compareModal">
+    <div class="modal-panel">
+      <button class="close-btn" onclick="closeModal('compareModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">1945年毛泽东赠柳亚子两份手迹对比</h3>
+      <div class="two-col">
+        <div class="paper-box">
+          <h4>第一份：十八集团军重庆办事处信笺本</h4>
+          <ul>
+            <li><strong>载体：</strong>“第十八集团军重庆办事处”竖行红格信笺。</li>
+            <li><strong>题款与署名：</strong>无上款、无下款署名。</li>
+            <li><strong>印章：</strong>无印章。</li>
+            <li><strong>流传：</strong>1945年10月21日柳亚子作长跋转赠青年画家尹瘦石。</li>
+          </ul>
+        </div>
+        <div class="paper-box">
+          <h4>第二份：柳亚子纪念册本（中央档案馆藏）</h4>
+          <ul>
+            <li><strong>载体：</strong>柳亚子精装纪念册（郭沫若题“北国风光”引首）。</li>
+            <li><strong>题款与署名：</strong>题上款“亚子先生教正”，落款“毛泽东”。</li>
+            <li><strong>印章：</strong>篆刻家曹立庵连夜治印两方（白文“毛泽东印”、朱文“润之”）钤盖。</li>
+            <li><strong>流传：</strong>后由柳亚子家属捐献国家，现藏中央档案馆。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：全词与上下阕解析 ==================== -->
+  <div class="modal-bg" id="poemModal">
+    <div class="modal-panel" style="max-width:820px;">
+      <button class="close-btn" onclick="closeModal('poemModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">《沁园春·雪》全词、首发异文与上下阕结构</h3>
+      <div class="paper-box" style="margin-top:14px; font-family:var(--font-serif); line-height:2.05;">
+        <p style="font-size:17.5px; font-weight:700;"><strong>【上阕 · 写景】</strong>北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽；大河上下，顿失滔滔。山舞银蛇，原驰蜡象<span style="color:var(--cinnabar); font-size:13px;">[1]</span>，欲与天公试比高。须晴日，看红装素裹<span style="color:var(--cinnabar); font-size:13px;">[2]</span>，分外妖娆。</p>
+        <p style="font-size:17.5px; font-weight:700; margin-top:14px;"><strong>【下阕 · 论史】</strong>江山如此多娇，引无数英雄竞折腰。惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。一代天骄，成吉思汗，只识弯弓射大雕。俱往矣，数风流人物，还看今朝。</p>
+        <hr style="margin:16px 0; border:none; border-top:1px dashed #9e8f7c;" />
+        <p style="font-family:var(--font-sans); font-size:13.5px; color:var(--ink-secondary);">
+          [1] 1945年11月14日《新民报·晚刊》首发时排作“原驰腊象”；[2] 首发时排作“红妆素裹”。当时编辑吴祖光依据三份民间传抄稿校勘刊发。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：常见误读辨析 ==================== -->
+  <div class="modal-bg" id="mythsModal">
+    <div class="modal-panel" style="max-width:840px;">
+      <button class="close-btn" onclick="closeModal('mythsModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">常见史实误读点开辨析</h3>
+      <div class="myth-item open" onclick="this.classList.toggle('open')">
+        <div class="myth-q">
+          <span>误读一：1945年11月11日《新华日报》就已经刊登了《沁园春·雪》原词？</span>
+          <span>▾</span>
+        </div>
+        <div class="myth-a">
+          <strong>辨析：</strong>不对。11月11日《新华日报》第四版率先刊登的是<strong>柳亚子的和词</strong>，尚未刊发毛泽东原词；三天后的<strong>11月14日</strong>，才由《新民报·晚刊》副刊《西方夜谭》根据三份传抄稿校勘后首次公开发表原作。
+        </div>
+      </div>
+      <div class="myth-item" onclick="this.classList.toggle('open')">
+        <div class="myth-q">
+          <span>误读二：毛泽东在重庆送给柳亚子的手迹只有一份？</span>
+          <span>▾</span>
+        </div>
+        <div class="myth-a">
+          <strong>辨析：</strong>共有两份重要手迹脉络：一份在十八集团军重庆办事处信笺上（无款无印，后柳亚子跋赠尹瘦石）；另一份在柳亚子纪念册上（有上款、落款与曹立庵治印，现藏中央档案馆）。
+        </div>
+      </div>
+      <div class="myth-item" onclick="this.classList.toggle('open')">
+        <div class="myth-q">
+          <span>误读三：尹瘦石1945年10月5日红岩村创作的《毛主席画像》是照片？</span>
+          <span>▾</span>
+        </div>
+        <div class="myth-a">
+          <strong>辨析：</strong>不是照片，而是画家尹瘦石在红岩村现场写生40分钟绘成的<strong>水墨肖像画作</strong>。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：线索自测 ==================== -->
+  <div class="modal-bg" id="quizModal">
+    <div class="modal-panel" style="max-width:800px;">
+      <button class="close-btn" onclick="closeModal('quizModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">关键史实线索自测</h3>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">点选选项查看即时判定与史料依据。</p>
+
+      <div class="quiz-q-box" id="qBox1">
+        <div class="quiz-q-title">1. 《沁园春·雪》最初写于何时何地？</div>
+        <button class="quiz-opt-btn" onclick="checkQuiz(1, this, false)">A. 1945年9月重庆谈判期间</button>
+        <button class="quiz-opt-btn" onclick="checkQuiz(1, this, true)">B. 1936年2月陕北清涧袁家沟（东征抗日前夕）</button>
+        <button class="quiz-opt-btn" onclick="checkQuiz(1, this, false)">C. 1949年北平香山双清别墅</button>
+        <div id="qTip1" style="font-size:13px; color:#c8e6c9; margin-top:6px;"></div>
+      </div>
+
+      <div class="quiz-q-box" id="qBox2">
+        <div class="quiz-q-title">2. 1945年11月11日《新华日报》第四版刊发的是哪一首词？</div>
+        <button class="quiz-opt-btn" onclick="checkQuiz(2, this, false)">A. 毛泽东《沁园春·雪》原词</button>
+        <button class="quiz-opt-btn" onclick="checkQuiz(2, this, true)">B. 柳亚子《沁园春·次韵毛润之初到陕北看大雪之作》和词</button>
+        <div id="qTip2" style="font-size:13px; color:#c8e6c9; margin-top:6px;"></div>
+      </div>
+
+      <div class="quiz-q-box" id="qBox3">
+        <div class="quiz-q-title">3. 柳亚子纪念册本手迹上的两方印章由谁连夜刻制？</div>
+        <button class="quiz-opt-btn" onclick="checkQuiz(3, this, false)">A. 尹瘦石</button>
+        <button class="quiz-opt-btn" onclick="checkQuiz(3, this, true)">B. 篆刻家曹立庵（白文“毛泽东印”、朱文“润之”）</button>
+        <div id="qTip3" style="font-size:13px; color:#c8e6c9; margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：史料出处 ==================== -->
+  <div class="modal-bg" id="sourcesModal">
+    <div class="modal-panel">
+      <button class="close-btn" onclick="closeModal('sourcesModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">历史资料来源与呈现说明</h3>
+      <div style="font-size:14.5px; color:#e8e0d0; margin-top:14px; line-height:1.85;">
+        <p><strong>主要史料与馆藏参考：</strong>中央档案馆、中国近现代新闻出版博物馆与《新民晚报》报史馆、重庆市档案馆与国家图书馆、北京画院与重庆红岩革命历史博物馆。</p>
+        <p style="margin-top:12px;"><strong>呈现说明：</strong>本展采用纯文字史料与矢量版式重构呈现，不加载外部图片，严格区分“1936年创作”与“1945年传播”，区分“柳亚子和词首刊（11月11日）”与“毛泽东原词公开发表（11月14日）”，区分“画家水墨写生”与“历史摄影”。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：现场共鸣 ==================== -->
+  <div class="modal-bg" id="interactModal">
+    <div class="modal-panel">
+      <button class="close-btn" onclick="closeModal('interactModal')">关闭 ✕</button>
+      <h3 style="font-family:var(--font-serif); color:var(--ochre-gold); font-size:21px;">一首词，如何走进一座城市与一个时代？</h3>
+      <div class="two-col">
+        <div class="paper-box" style="background:rgba(0,0,0,0.28); color:var(--text-main);">
+          <h4 style="color:#f6ce82; border-color:var(--line-soft);">关键词词云</h4>
+          <div class="cloud-area" id="cloudArea"></div>
+          <div class="preset-words">
+            <button class="preset-chip" onclick="quickWord('气魄')">+ 气魄</button>
+            <button class="preset-chip" onclick="quickWord('雅谊')">+ 雅谊</button>
+            <button class="preset-chip" onclick="quickWord('破圈')">+ 破圈</button>
+            <button class="preset-chip" onclick="quickWord('传抄')">+ 传抄</button>
+            <button class="preset-chip" onclick="quickWord('山城')">+ 山城</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="wordInput" maxlength="8" placeholder="输入一个词（如：气魄、雅谊）"
+              style="flex:1; padding:9px 11px; font-size:14px; background:#111; border:1px solid var(--line-soft); color:#fff; border-radius:2px;" />
+            <button class="btn primary" onclick="addWord()">提交</button>
+          </div>
+        </div>
+        <div class="paper-box" style="background:rgba(0,0,0,0.28); color:var(--text-main);">
+          <h4 style="color:#f6ce82; border-color:var(--line-soft);">历史观点投票</h4>
+          <div id="voteList"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--text-muted); margin-top:8px;">
+            <span id="voteTotal">已记录 0 票</span>
+            <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="resetPoll()">重置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RELAY_STEPS = [
+      {
+        chIdx: 2,
+        nodeIdx: 0,
+        title: "① 10月24—25日 · 《柳诗尹画联展》与特刊",
+        layout: "版面与展陈细节：重庆七星岗中苏文化协会联展；《新华日报》出版特刊，由毛泽东题写刊头，展厅陈列尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子诗作。",
+        diff: "字句与文本对比：词作尚处手稿与文人传看阶段，柳亚子跋文称其“千古绝唱”，尚未经报端正式公开发表。"
+      },
+      {
+        chIdx: 2,
+        nodeIdx: 1,
+        title: "② 11月11日 · 《新华日报》第四版先刊柳和词",
+        layout: "版面与刊载细节：《新华日报》第四版登载柳亚子《沁园春·次韵毛润之初到陕北看大雪之作》，因发表毛泽东作品须征得本人同意，当日仅发和词、未发原词。",
+        diff: "字句与文本对比：柳和词以“才华信美多娇，看千古词人共折腰”次韵呼应，形成“先见和词、未见原唱”的传播悬念。"
+      },
+      {
+        chIdx: 2,
+        nodeIdx: 2,
+        title: "③ 11月14日 · 《新民报·晚刊》第二版首刊原作",
+        layout: "版面与刊载细节：《新民报·晚刊》第二版副刊《西方夜谭》（编辑吴祖光）以《毛词·沁园春》为题首次公开发表原词，并附吴祖光编者按。",
+        diff: "字句与文本对比：吴祖光据三份传抄稿校订刊发，首发排印作“原驰腊象”“红妆素裹”，与后来的通行定稿“原驰蜡象”“红装素裹”存在字形差异。"
+      }
+    ];
+
+    const DATA = {
+      chapters: [
+        {
+          id: "c1",
+          num: "第一章",
+          title: "雪，写在1936年",
+          coord: "1936年2月 · 陕北清涧袁家沟",
+          question: "在长征刚落脚、东征抗日前夜的黄土高原窑洞里，这首词为何是一份秘而不宣的私人独白？",
+          story: "1936年2月，毛泽东率红军抗日先锋军准备东渡黄河抗日，驻扎在陕北清涧县袁家沟。2月7日，他登上高家坬塬侦察地形，面对千里冰封的黄河与北国雪景，回到窑洞炕桌前填下《沁园春·雪》。此时的它没有任何公开发表的计划，在行囊与档案中沉寂了九年。",
+          nodes: [
+            {
+              date: "1936年2月7日",
+              label: "高家坬塬观雪与窑洞成词",
+              artId: "a1936",
+              summary: "红军东征前夕登高家坬塬视察黄河地形，见大雪冰封之景，于窑洞炕桌前写下《沁园春·雪》，此后九年未向外界公开。",
+              source: "中央档案馆文献研究；《毛泽东年谱（1893—1949）》"
+            }
+          ]
+        },
+        {
+          id: "c2",
+          num: "第二章",
+          title: "一首词来到重庆",
+          coord: "1945年8月—10月 · 雾都重庆",
+          question: "九年之后，当写词人飞抵重庆谈判，这首旧作如何成为老友重逢与文人雅集的信物？",
+          story: "1945年8月28日，毛泽东赴重庆谈判。9月6日，他拜访长沙一师旧师孙俍工并出示《沁园春·雪》横轴，同日午宴上于右任亦曾品评结句。在重庆期间，毛泽东与阔别十九年的柳亚子重逢并应其“索句”抄赠此词：第一份写在十八集团军办事处信笺上（无款无印，后柳亚子作长跋转赠尹瘦石），第二份重书于柳亚子纪念册（补题上款、署名，并钤曹立庵连夜刻制的两方印章）。",
+          nodes: [
+            {
+              date: "1945年9月6日—10月",
+              label: "初示旧友与信笺本第一份手迹",
+              artId: "aLetter",
+              summary: "9月6日携横轴访孙俍工，同日午宴于右任品评词句；10月书赠柳亚子的第一份手迹写在“第十八集团军重庆办事处”信笺上，无上下款与印章，后柳亚子作跋转赠尹瘦石。",
+              source: "《毛泽东年谱》；1945年10月7日致柳亚子信"
+            },
+            {
+              date: "1945年10月",
+              label: "纪念册本第二份手迹与曹立庵治印",
+              artId: "aAlbum",
+              summary: "应柳亚子之请重书于纪念册，补题“亚子先生教正”与“毛泽东”落款，并由25岁篆刻家曹立庵连夜刻白文“毛泽东印”、朱文“润之”二印钤盖。",
+              source: "中央档案馆馆藏柳亚子纪念册原件"
+            }
+          ]
+        },
+        {
+          id: "c3",
+          num: "第三章",
+          title: "从赠词到传播",
+          coord: "1945年10月24日—11月14日 · 展厅与报端",
+          question: "一首原本只在少数友人间传阅的手稿，是如何一步步走上重庆报纸版面的？",
+          story: "10月24日《柳诗尹画联展》在重庆七星岗中苏文化协会预展、25日正式开幕，联展特刊由毛泽东题写刊头；11月11日《新华日报》第四版率先刊登柳亚子和词（未刊原词）；三天后的11月14日，《新民报·晚刊》编辑吴祖光将三份传抄稿校勘后，以《毛词·沁园春》为题首次公开发表原作。",
+          nodes: [
+            {
+              date: "1945年10月24日—25日",
+              label: "《柳诗尹画联展》与特刊",
+              artId: "aExhibit",
+              summary: "在重庆中苏文化协会举办，展出尹瘦石10月5日红岩村写生40分钟绘成的《毛主席画像》及柳亚子和词，《新华日报》出特刊并由毛泽东亲题刊头。",
+              source: "北京画院尹瘦石档案；重庆党史网"
+            },
+            {
+              date: "1945年11月11日",
+              label: "《新华日报》先刊柳亚子和词",
+              artId: "aXinhua",
+              summary: "《新华日报》第四版发表柳亚子《沁园春·次韵》和词，未刊毛泽东原词，“只见和词、不见原唱”引发山城读者强烈期待。",
+              source: "1945年11月11日《新华日报》第四版原版"
+            },
+            {
+              date: "1945年11月14日",
+              label: "《新民报·晚刊》首刊《毛词·沁园春》",
+              artId: "aXinmin",
+              summary: "《新民报·晚刊》第二版副刊《西方夜谭》编辑吴祖光汇总三份传抄稿校订后首次公开发表原词，并加编者按语。",
+              source: "中国近现代新闻出版博物馆；《新民晚报》报史资料"
+            }
+          ]
+        },
+        {
+          id: "c4",
+          num: "第四章",
+          title: "一首词背后的时代",
+          coord: "1945年11月底—12月 · 山城与时代",
+          question: "为什么114个字的古典词牌，会在抗战胜利后的中国政坛与文坛掀起巨大波澜？",
+          story: "11月28日《大公报》将毛词与柳亚子和词并刊后，重庆各大报刊涌现和词逾五十首、评论近二十篇，形成罕见的“词坛唱和”。当时正值抗战胜利、国共谈判与内战阴云交织的关口，人们从这首词中读出的不仅是咏雪之景与豪迈气魄，更是对未来中国走向何方的深切叩问。",
+          nodes: [
+            {
+              date: "1945年11月底—12月",
+              label: "《大公报》并刊与词坛唱和热潮",
+              artId: "aDebate",
+              summary: "11月28日《大公报》并刊毛柳二词；词坛唱和逾50首、评论近20篇，成为1945年冬引人注目的文化现象。",
+              source: "《毛泽东书信选集》；1945年11月28日《大公报》"
+            }
+          ]
+        }
+      ],
+      artifacts: {
+        a1936: {
+          kind: "历史地理与文献重构图",
+          title: "1936年2月陕北清涧袁家沟观雪填词历史地理图谱",
+          source: "依据中央档案馆文献及清涧县袁家沟旧址档案重构",
+          desc: "还原1936年2月7日毛泽东在红军东征前夕登高家坬塬视察黄河冰封之景，以及回到窑洞填词的时空背景。",
+          pins: [
+            { x: 28, y: 36, t: "高家坬塬视察点", d: "1936年2月7日毛泽东在此东望黄河，目睹“大河上下，顿失滔滔”的北国雪原。" },
+            { x: 68, y: 63, t: "袁家沟白育才家窑洞", d: "红军东征前夕驻扎于此，于窑洞炕桌前写下《沁园春·雪》，此后九年未公开发表。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#f3ead9"/>
+              <rect x="16" y="16" width="568" height="418" fill="none" stroke="#85745f" stroke-width="1.5"/>
+              <text x="34" y="48" font-family="serif" font-size="18.5" font-weight="bold" fill="#1f1b18">一九三六年二月 · 陕北清涧袁家沟填词地理图谱</text>
+              <path d="M 45 235 Q 165 145, 295 205 T 545 165" fill="none" stroke="#6f8191" stroke-width="6" stroke-dasharray="10,4"/>
+              <text x="395" y="146" font-family="serif" font-size="13.5" fill="#3f505e">冰封黄河（东征渡口方向）</text>
+              <circle cx="168" cy="162" r="24" fill="rgba(143,35,29,0.12)" stroke="#8f231d" stroke-dasharray="4,3"/>
+              <text x="98" y="124" font-family="serif" font-size="14.5" font-weight="bold" fill="#8f231d">高家坬塬（侦察观雪处）</text>
+              <rect x="355" y="250" width="155" height="72" rx="3" fill="#e5d7be" stroke="#5c4e3c"/>
+              <text x="370" y="280" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">袁家沟窑洞旧址</text>
+              <text x="370" y="304" font-family="sans-serif" font-size="12" fill="#52463a">1936.2.7 炕桌前成词</text>
+              <text x="34" y="405" font-family="serif" font-size="13.5" fill="#3a322a">“北国风光，千里冰封，万里雪飘……” —— 秘藏九年，静待1945年山城重逢</text>
+            </svg>`
+        },
+        aLetter: {
+          kind: "第一份赠柳手迹形制重构",
+          title: "1945年10月毛泽东书赠柳亚子信笺本（十八集团军重庆办事处用笺）",
+          source: "原由柳亚子于1945年10月21日跋赠尹瘦石，后捐献国家",
+          desc: "毛泽东应柳亚子索句所书的第一份墨迹，写于竖行红色信笺上，特征是无上款、无下款署名、无印章。",
+          pins: [
+            { x: 78, y: 22, t: "十八集团军重庆办事处抬头", d: "书写于竖行红色信笺纸上，印有“第十八集团军重庆办事处”字样。" },
+            { x: 24, y: 74, t: "无上款、无下款、无印章", d: "正文结尾处未题“亚子先生”，未署“毛泽东”，也未钤印；后柳亚子作长跋转赠尹瘦石。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#f5ecd9"/>
+              <g stroke="#c45c54" stroke-width="1" opacity="0.65">
+                <rect x="35" y="28" width="530" height="394" fill="none" stroke-width="2"/>
+                <line x1="510" y1="28" x2="510" y2="422"/><line x1="455" y1="28" x2="455" y2="422"/>
+                <line x1="400" y1="28" x2="400" y2="422"/><line x1="345" y1="28" x2="345" y2="422"/>
+                <line x1="290" y1="28" x2="290" y2="422"/><line x1="235" y1="28" x2="235" y2="422"/>
+                <line x1="180" y1="28" x2="180" y2="422"/><line x1="125" y1="28" x2="125" y2="422"/>
+              </g>
+              <text x="530" y="65" font-family="serif" font-size="13.5" fill="#b8322a" writing-mode="tb">第十八集团军重庆办事处用笺</text>
+              <text x="476" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">北国风光千里冰封万里雪飘望长城</text>
+              <text x="421" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">内外惟余莽莽大河上下顿失滔滔</text>
+              <text x="366" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">山舞银蛇原驰蜡象欲与天公试比</text>
+              <text x="311" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">高须晴日看红装素裹分外妖娆</text>
+              <text x="256" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">江山如此多娇引无数英雄竞折腰</text>
+              <text x="201" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">惜秦皇汉武略输文采唐宗宋祖稍</text>
+              <text x="146" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">逊风骚一代天骄成吉思汗只识弯</text>
+              <text x="91" y="55" font-family="serif" font-size="16" fill="#1e1b18" writing-mode="tb">弓射大雕俱往矣数风流人物还看今朝</text>
+              <rect x="46" y="275" width="70" height="116" fill="none" stroke="#8f231d" stroke-dasharray="4,3"/>
+              <text x="54" y="328" font-family="sans-serif" font-size="11.5" fill="#8f231d">此处无落款</text>
+              <text x="54" y="350" font-family="sans-serif" font-size="11.5" fill="#8f231d">亦无印章</text>
+            </svg>`
+        },
+        aAlbum: {
+          kind: "第二份赠柳手迹形制解析",
+          title: "1945年10月毛泽东书赠柳亚子纪念册本",
+          source: "中央档案馆馆藏（柳亚子家属捐献）",
+          desc: "应柳亚子之请重书于纪念册，补题“亚子先生教正”上款与“毛泽东”落款，并钤曹立庵连夜治印两方。",
+          pins: [
+            { x: 82, y: 18, t: "上款：亚子先生教正", d: "首行右上补题“亚子先生教正”，体现对柳亚子的敬重。" },
+            { x: 20, y: 65, t: "落款：毛泽东", d: "末行左下正式签署“毛泽东”三字。" },
+            { x: 20, y: 84, t: "曹立庵连夜治印两方", d: "柳亚子请25岁篆刻家曹立庵连夜刻白文“毛泽东印”、朱文“润之”二印钤于落款下。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#ece0c8"/>
+              <rect x="22" y="22" width="556" height="406" fill="none" stroke="#6e5d49" stroke-width="2"/>
+              <text x="515" y="45" font-family="serif" font-size="15.5" font-weight="bold" fill="#8f231d" writing-mode="tb">亚子先生教正</text>
+              <text x="465" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">北国风光千里冰封万里雪飘望长城</text>
+              <text x="415" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">内外惟余莽莽大河上下顿失滔滔</text>
+              <text x="365" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">山舞银蛇原驰蜡象欲与天公试比</text>
+              <text x="315" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">高须晴日看红装素裹分外妖娆</text>
+              <text x="265" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">江山如此多娇引无数英雄竞折腰</text>
+              <text x="215" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">惜秦皇汉武略输文采唐宗宋祖稍</text>
+              <text x="165" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">逊风骚一代天骄成吉思汗只识弯弓射大雕</text>
+              <text x="115" y="55" font-family="serif" font-size="16" fill="#1a1816" writing-mode="tb">俱往矣数风流人物还看今朝</text>
+              <text x="68" y="215" font-family="serif" font-size="17" font-weight="bold" fill="#1a1816" writing-mode="tb">毛泽东</text>
+              <rect x="52" y="318" width="28" height="28" fill="#8f231d"/>
+              <text x="56" y="336" font-family="serif" font-size="10.5" fill="#f5ecd9">毛泽</text>
+              <rect x="52" y="352" width="28" height="28" fill="none" stroke="#8f231d" stroke-width="2"/>
+              <text x="56" y="370" font-family="serif" font-size="10.5" fill="#8f231d">润之</text>
+              <text x="95" y="412" font-family="sans-serif" font-size="11.5" fill="#5c4e3c">[中央档案馆藏纪念册本版式解析 · 曹立庵治印两方]</text>
+            </svg>`
+        },
+        aExhibit: {
+          kind: "展览历史文献组合解析",
+          title: "《柳诗尹画联展特刊》刊头与《毛主席画像》史料",
+          source: "北京画院 / 重庆中国三峡博物馆",
+          desc: "1945年10月24日联展在重庆七星岗中苏文化协会预展，《新华日报》出版特刊并由毛泽东亲笔题写刊头；展厅展出尹瘦石红岩村写生《毛主席画像》及柳亚子和词。",
+          pins: [
+            { x: 50, y: 20, t: "毛泽东亲题“柳诗尹画联展特刊”刊头", d: "《新华日报》为联展出版特刊，刊头七字由毛泽东亲笔题写。" },
+            { x: 32, y: 62, t: "尹瘦石水墨写生《毛主席画像》", d: "1945年10月5日尹瘦石在红岩村耗时40分钟写生绘成（水墨肖像画作），柳亚子题七律赞颂。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#f3ead9"/>
+              <rect x="20" y="20" width="560" height="410" fill="none" stroke="#3b342d" stroke-width="2"/>
+              <rect x="45" y="38" width="510" height="62" fill="#1f1b18"/>
+              <text x="300" y="76" text-anchor="middle" font-family="serif" font-size="25" font-weight="bold" fill="#f4ece0" letter-spacing="8">柳诗尹画联展特刊</text>
+              <rect x="45" y="120" width="242" height="278" fill="#e4d6be" stroke="#7a6b58"/>
+              <text x="166" y="150" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">尹瘦石绘《毛主席画像》</text>
+              <text x="166" y="172" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#8f231d">[1945.10.5 红岩村写生原作]</text>
+              <text x="64" y="210" font-family="serif" font-size="12.5" fill="#3a322a">柳亚子题七律：</text>
+              <text x="64" y="234" font-family="serif" font-size="12.5" fill="#3a322a">“恩马堂堂列斯健，人间又见此头颅。</text>
+              <text x="64" y="256" font-family="serif" font-size="12.5" fill="#3a322a">鸾翔凤翥君堪喜，骥尾骖随我敢吁。</text>
+              <text x="64" y="278" font-family="serif" font-size="12.5" fill="#3a322a">岳峙渊渟真磊落，天心民意要同符。</text>
+              <text x="64" y="300" font-family="serif" font-size="12.5" fill="#3a322a">双江会合巴渝地，听取欢虞万众呼。”</text>
+              <rect x="305" y="120" width="250" height="278" fill="#e4d6be" stroke="#7a6b58"/>
+              <text x="430" y="150" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="bold" fill="#1f1b18">展厅与特刊背景</text>
+              <text x="325" y="190" font-family="serif" font-size="12.5" fill="#1f1b18">● 地点：重庆七星岗中苏文化协会</text>
+              <text x="325" y="216" font-family="serif" font-size="12.5" fill="#1f1b18">● 时间：1945年10月24日预展、25日开幕</text>
+              <text x="325" y="250" font-family="serif" font-size="12.5" fill="#8f231d">画展将诗、书、画结合，使《沁园春·雪》</text>
+              <text x="325" y="272" font-family="serif" font-size="12.5" fill="#8f231d">在山城文化界进一步传开。</text>
+            </svg>`
+        },
+        aXinhua: {
+          kind: "历史报纸版面结构还原",
+          title: "1945年11月11日《新华日报》第四版",
+          source: "重庆市档案馆 / 中国国家图书馆馆藏报刊",
+          desc: "1945年11月11日《新华日报》第四版仅刊登了柳亚子的和词《沁园春·次韵毛润之初到陕北看大雪之作》，未刊毛泽东原词。",
+          pins: [
+            { x: 50, y: 18, t: "《新华日报》第四版", d: "1945年11月11日出版。因毛泽东已返回延安，报社未获本人授权不敢擅发原词。" },
+            { x: 50, y: 58, t: "先刊柳亚子和词的悬念效应", d: "和词中“看千古词人共折腰”等句引发读者强烈好奇，急欲一睹毛泽东原作。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#e7dcc6"/>
+              <rect x="24" y="20" width="552" height="410" fill="none" stroke="#2c2825" stroke-width="2"/>
+              <text x="300" y="58" text-anchor="middle" font-family="serif" font-size="28" font-weight="bold" fill="#1d1a18" letter-spacing="10">新 華 日 報</text>
+              <line x1="36" y1="70" x2="564" y2="70" stroke="#2c2825" stroke-width="1.5"/>
+              <text x="42" y="88" font-family="sans-serif" font-size="11.5" fill="#4a4238">中华民国三十四年十一月十一日 · 第四版</text>
+              <rect x="42" y="106" width="516" height="298" fill="#dfd2ba" stroke="#7d705e"/>
+              <text x="300" y="142" text-anchor="middle" font-family="serif" font-size="17.5" font-weight="bold" fill="#8f231d">沁园春 · 次韵毛润之初到陕北看大雪之作（柳亚子）</text>
+              <text x="64" y="180" font-family="serif" font-size="14" fill="#231f1d">廿载重逢，一阕新词，意共云飘。叹青梅酒滞，余怀惘惘；黄河流浊，举世滔滔。</text>
+              <text x="64" y="208" font-family="serif" font-size="14" fill="#231f1d">邻笛山阳，伯仁由我，拔剑难平块垒高。伤心甚，哭无双国士，绝代妖娆。</text>
+              <text x="64" y="246" font-family="serif" font-size="14" fill="#231f1d">才华信美多娇，看千古词人共折腰。算黄州太守，犹输气概；稼轩居士，只解牢骚。</text>
+              <text x="64" y="274" font-family="serif" font-size="14" fill="#231f1d">更笑胡儿，纳兰容若，艳想浓情着意雕。君与我，要上天下地，把握今朝。</text>
+              <rect x="64" y="310" width="472" height="70" fill="#f3ead9" stroke="#8f231d" stroke-dasharray="4,3"/>
+              <text x="78" y="338" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#8f231d">【报史辨析】当日仅刊柳亚子和词，毛泽东原词尚未见报！</text>
+              <text x="78" y="362" font-family="sans-serif" font-size="12" fill="#3b332b">这一“只见和词、不见原唱”的局面，直接促成三天后《新民报·晚刊》的抢先首发。</text>
+            </svg>`
+        },
+        aXinmin: {
+          kind: "历史首刊报纸完整版面还原",
+          title: "1945年11月14日《新民报·晚刊》第二版《西方夜谭》",
+          source: "中国近现代新闻出版博物馆 / 《新民晚报》报史馆",
+          desc: "副刊编辑吴祖光搜集三份民间传抄稿校勘后，于1945年11月14日第二版以《毛词·沁园春》为题首次公开发表原词，并配编者按。",
+          pins: [
+            { x: 50, y: 16, t: "《新民报·晚刊》第二版《西方夜谭》", d: "由吴祖光主编的副刊，率先突破刊发《沁园春·雪》原词。" },
+            { x: 35, y: 52, t: "《毛词·沁园春》实际刊载位置", d: "刊于第二版《西方夜谭》专栏，系据三份传抄稿校订而成。" },
+            { x: 74, y: 62, t: "吴祖光编者按语", d: "称其“风调独绝，文情并茂，而气魄之大乃不可及”，推动此词进入大众视野。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#e6dac3"/>
+              <rect x="20" y="18" width="560" height="414" fill="none" stroke="#221f1d" stroke-width="2"/>
+              <text x="300" y="54" text-anchor="middle" font-family="serif" font-size="26" font-weight="bold" fill="#1d1a18" letter-spacing="6">新民報 · 晚刊</text>
+              <text x="300" y="76" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#4f463b">中华民国三十四年十一月十四日 · 第二版 · 副刊《西方夜谭》（吴祖光编）</text>
+              <line x1="32" y1="86" x2="568" y2="86" stroke="#221f1d" stroke-width="1.5"/>
+              <rect x="38" y="102" width="320" height="310" fill="#f4ece0" stroke="#8f231d" stroke-width="2"/>
+              <text x="198" y="132" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#8f231d">毛词 · 沁园春</text>
+              <text x="54" y="164" font-family="serif" font-size="13.5" fill="#1d1a18">北国风光，千里冰封，万里雪飘。望长城</text>
+              <text x="54" y="188" font-family="serif" font-size="13.5" fill="#1d1a18">内外，惟余莽莽；大河上下，顿失滔滔。</text>
+              <text x="54" y="212" font-family="serif" font-size="13.5" fill="#1d1a18">山舞银蛇，原驰腊象，欲与天公试比高。</text>
+              <text x="54" y="236" font-family="serif" font-size="13.5" fill="#1d1a18">须晴日，看红妆素裹，分外妖娆。</text>
+              <text x="54" y="272" font-family="serif" font-size="13.5" fill="#1d1a18">江山如此多娇，引无数英雄竞折腰。惜秦</text>
+              <text x="54" y="296" font-family="serif" font-size="13.5" fill="#1d1a18">皇汉武，略输文采；唐宗宋祖，稍逊风骚。</text>
+              <text x="54" y="320" font-family="serif" font-size="13.5" fill="#1d1a18">一代天骄，成吉思汗，只识弯弓射大雕。</text>
+              <text x="54" y="344" font-family="serif" font-size="13.5" fill="#1d1a18">俱往矣，数风流人物，还看今朝。</text>
+              <text x="54" y="388" font-family="sans-serif" font-size="11.5" fill="#8f231d">★ 首次公开发表原词（据三份传抄本拼校）</text>
+              <rect x="372" y="102" width="190" height="310" fill="#dcd0b8" stroke="#7d705e"/>
+              <text x="467" y="132" text-anchor="middle" font-family="serif" font-size="15" font-weight="bold" fill="#1f1b18">编者按语（吴祖光）</text>
+              <text x="384" y="164" font-family="serif" font-size="12.5" fill="#2b2520">“毛润之氏能诗词似鲜为人知。</text>
+              <text x="384" y="188" font-family="serif" font-size="12.5" fill="#2b2520">客有钞得其《沁园春·咏雪》</text>
+              <text x="384" y="212" font-family="serif" font-size="12.5" fill="#2b2520">一词者，风调独绝，文情并茂，</text>
+              <text x="384" y="236" font-family="serif" font-size="12.5" fill="#2b2520">而气魄之大乃不可及。”</text>
+            </svg>`
+        },
+        aDebate: {
+          kind: "传播路径与时代反响解析图",
+          title: "1945年11月28日《大公报》并刊与重庆词坛传播图谱",
+          source: "中国国家图书馆 / 人民网党史文献库",
+          desc: "从私人手稿到展厅陈列，再到报刊接力与《大公报》并刊，引发50余首和词与时代热议。",
+          pins: [
+            { x: 30, y: 42, t: "《大公报》11月28日并刊", d: "将毛词与柳和词并排刊载，扩大了传播范围与影响力。" },
+            { x: 72, y: 58, t: "词坛唱和逾50首", d: "重庆及各地报刊涌现和词逾50首、评论近20篇，成为1945年冬引人注目的文化现象。" }
+          ],
+          svg: () => `
+            <svg viewBox="0 0 600 450" width="100%" height="100%">
+              <rect width="600" height="450" fill="#f3ead9"/>
+              <text x="300" y="48" text-anchor="middle" font-family="serif" font-size="18.5" font-weight="bold" fill="#1f1b18">一首词如何走进一座城市与一个时代</text>
+              <rect x="40" y="85" width="240" height="72" rx="4" fill="#e4d6be" stroke="#6e5d49"/>
+              <text x="55" y="114" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">① 1936.2 陕北窑洞私人创作</text>
+              <text x="55" y="138" font-family="sans-serif" font-size="11.5" fill="#3a322a">秘藏九年，未向外界公开</text>
+              <rect x="320" y="85" width="240" height="72" rx="4" fill="#e4d6be" stroke="#6e5d49"/>
+              <text x="335" y="114" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">② 1945.9—10 重庆抄赠与联展</text>
+              <text x="335" y="138" font-family="sans-serif" font-size="11.5" fill="#3a322a">赠孙俍工、柳亚子两份手迹，联展公开</text>
+              <rect x="40" y="200" width="240" height="82" rx="4" fill="#e4d6be" stroke="#6e5d49"/>
+              <text x="55" y="228" font-family="serif" font-size="14" font-weight="bold" fill="#8f231d">③ 1945.11.11—14 报刊接力</text>
+              <text x="55" y="250" font-family="sans-serif" font-size="11.5" fill="#3a322a">《新华日报》发柳和词 →《新民报》首刊原作</text>
+              <rect x="320" y="200" width="240" height="82" rx="4" fill="#1f1b18" stroke="#8f231d" stroke-width="2"/>
+              <text x="335" y="228" font-family="serif" font-size="14" font-weight="bold" fill="#f3c879">④ 1945.11.28 《大公报》并刊</text>
+              <text x="335" y="250" font-family="sans-serif" font-size="11.5" fill="#f4ece0">和词逾50首，引发山城与时代热议</text>
+              <text x="300" y="348" text-anchor="middle" font-family="serif" font-size="15" fill="#1f1b18">【思考留白】</text>
+              <text x="300" y="376" text-anchor="middle" font-family="serif" font-size="13.5" fill="#4f4438">为什么在1945年秋后的山城，一首咏雪词能激起如此强烈的共鸣与争论？</text>
+            </svg>`
+        }
+      },
+      persons: [
+        {
+          name: "毛泽东",
+          years: "1893—1976",
+          role: "作者 · 1945年赴渝谈判",
+          desc: "1936年2月在清涧袁家沟窑洞写下《沁园春·雪》，秘藏九年；1945年赴重庆谈判期间先后向孙俍工、柳亚子出示或抄赠此词。",
+          quote: "“初到陕北看见大雪时，填过一首词，似与先生诗格略近，录呈审正。”（1945年10月7日致柳亚子信）"
+        },
+        {
+          name: "柳亚子",
+          years: "1887—1958",
+          role: "南社代表人物 · 赠词与和词推手",
+          desc: "1945年在重庆与毛泽东重逢并索词，求得两份手迹、邀曹立庵治印，并在《柳诗尹画联展》展出原词、填和词交《新华日报》刊发。",
+          quote: "“毛润之一阕，余推为千古绝唱。虽东坡、幼安，犹瞠乎其后……”（1945年10月21日跋文）"
+        },
+        {
+          name: "尹瘦石",
+          years: "1919—1998",
+          role: "青年画家 · 联展发起人与信笺本受赠者",
+          desc: "1945年10月5日在红岩村为毛泽东写生40分钟绘成《毛主席画像》，与柳亚子合办联展，并获柳亚子跋赠第一份信笺本手迹。",
+          quote: "“瘦石既为润之绘像，以志崇拜英雄之慨；更爱此词……”（柳亚子跋文）"
+        },
+        {
+          name: "吴祖光",
+          years: "1917—2003",
+          role: "《新民报·晚刊》副刊编辑",
+          desc: "在《新华日报》仅发柳亚子和词后，多方搜集三份民间传抄稿校勘，于1945年11月14日在《新民报·晚刊》首次公开发表《毛词·沁园春》。",
+          quote: "“客有钞得其《沁园春·咏雪》一词者，风调独绝，文情并茂，而气魄之大乃不可及。”（1945年11月14日编者按）"
+        }
+      ]
+    };
+
+    let chIdx = 0;
+    let nodeIdx = 0;
+    let activeArt = "a1936";
+    let personIdx = 0;
+
+    let words = JSON.parse(sessionStorage.getItem("xlsc_v9_words") || "{}");
+    let votes = JSON.parse(sessionStorage.getItem("xlsc_v9_votes") || '{"赠词雅谊":0,"和词唱和":0,"诗画联展":0,"报刊发表":0}');
+
+    function selectRelayStep(stepIdx, shouldJump) {
+      document.querySelectorAll(".relay-step").forEach((b, i) => b.classList.toggle("active", i === stepIdx));
+      const item = RELAY_STEPS[stepIdx];
+      document.getElementById("relayDetailBox").innerHTML = `
+        <span class="r-meta">${item.title}</span>
+        <div>${item.layout}</div>
+        <div class="r-diff">${item.diff}</div>
+      `;
+      if (shouldJump) {
+        jumpToTarget(item.chIdx, item.nodeIdx);
+      }
+    }
+
+    function enterExhibition() { document.getElementById("welcomeScreen").classList.add("hidden"); }
+    function showWelcome() { document.getElementById("welcomeScreen").classList.remove("hidden"); }
+
+    function renderTabs() {
+      const el = document.getElementById("chapterTabs");
+      el.innerHTML = DATA.chapters.map((c, i) => `
+        <button class="ch-tab ${i === chIdx ? "active" : ""}" onclick="pickChapter(${i})">
+          <span class="meta">${c.num} · ${c.coord.split("·")[0]}</span>
+          <span class="name">${c.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function pickChapter(i) {
+      chIdx = i;
+      nodeIdx = 0;
+      renderTabs();
+      const c = DATA.chapters[i];
+      document.getElementById("coordText").textContent = c.coord;
+      document.getElementById("questionText").textContent = c.question;
+      document.getElementById("storyPara").textContent = c.story;
+
+      const nl = document.getElementById("nodeList");
+      nl.innerHTML = c.nodes.map((n, idx) => `
+        <button class="node-btn ${idx === 0 ? "active" : ""}" onclick="pickNode(${idx})">${n.date} · ${n.label}</button>
+      `).join("");
+      pickNode(0);
+    }
+
+    function pickNode(idx) {
+      nodeIdx = idx;
+      document.querySelectorAll(".node-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const n = DATA.chapters[chIdx].nodes[idx];
+      document.getElementById("factHeading").textContent = `${n.date}：${n.label}`;
+      document.getElementById("factBody").textContent = n.summary;
+      document.getElementById("factSource").textContent = `史料依据：${n.source}`;
+      loadArtifact(n.artId);
+    }
+
+    function jumpToTarget(targetChIdx, targetNodeIdx) {
+      chIdx = targetChIdx;
+      renderTabs();
+      const c = DATA.chapters[chIdx];
+      document.getElementById("coordText").textContent = c.coord;
+      document.getElementById("questionText").textContent = c.question;
+      document.getElementById("storyPara").textContent = c.story;
+
+      const nl = document.getElementById("nodeList");
+      nl.innerHTML = c.nodes.map((n, idx) => `
+        <button class="node-btn ${idx === targetNodeIdx ? "active" : ""}" onclick="pickNode(${idx})">${n.date} · ${n.label}</button>
+      `).join("");
+      pickNode(targetNodeIdx);
+    }
+
+    function loadArtifact(id) {
+      activeArt = id;
+      const a = DATA.artifacts[id];
+      document.getElementById("stageKind").textContent = a.kind;
+      document.getElementById("footTitle").textContent = `史料：${a.title}`;
+      document.getElementById("footSource").textContent = `出处：${a.source}`;
+      renderStage();
+    }
+
+    function renderStage() {
+      const a = DATA.artifacts[activeArt];
+      const container = document.getElementById("sheetContainer");
+      const pinsHtml = a.pins.map((p, i) => `
+        <button class="pin" style="left:${p.x}%; top:${p.y}%;" onclick="showPin(${i}, this)" title="${p.t}">${i + 1}</button>
+      `).join("");
+      container.innerHTML = a.svg() + pinsHtml;
+      document.getElementById("detailStrip").innerHTML = `
+        <h4>史料细节（${a.pins.length} 处标注）</h4>
+        <p>${a.desc} 点击图中红色编号可查看细节说明。</p>
+      `;
+    }
+
+    function resetPinSelection() {
+      renderStage();
+    }
+
+    function showPin(i, btn) {
+      document.querySelectorAll(".pin").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const p = DATA.artifacts[activeArt].pins[i];
+      document.getElementById("detailStrip").innerHTML = `
+        <h4>细节 #${i + 1}：${p.t}</h4>
+        <p>${p.d}</p>
+      `;
+    }
+
+    function copyCurrentNode() {
+      const c = DATA.chapters[chIdx];
+      const n = c.nodes[nodeIdx];
+      const text = `【${c.num} · ${c.coord}】${n.date} ${n.label}\n纪事：${n.summary}\n史料依据：${n.source}`;
+      const tip = document.getElementById("copyTip");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          tip.textContent = "已复制节点纪要";
+          setTimeout(() => { tip.textContent = ""; }, 2000);
+        }).catch(() => {
+          tip.textContent = "可手动长按复制纪要";
+          setTimeout(() => { tip.textContent = ""; }, 2000);
+        });
+      }
+    }
+
+    function checkQuiz(qNum, btn, isCorrect) {
+      const box = document.getElementById(`qBox${qNum}`);
+      box.querySelectorAll(".quiz-opt-btn").forEach(b => {
+        b.classList.remove("correct", "wrong");
+      });
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+      const tip = document.getElementById(`qTip${qNum}`);
+      if (qNum === 1) {
+        tip.textContent = isCorrect ? "回答正确：1936年2月7日驻陕北清涧袁家沟，红军东征前夕观雪成词。" : "再想想：此词写于1936年2月陕北清涧袁家沟，比重庆谈判早了九年。";
+      } else if (qNum === 2) {
+        tip.textContent = isCorrect ? "回答正确：11月11日《新华日报》第四版率先刊发柳亚子和词，原词于11月14日由《新民报·晚刊》首刊。" : "再想想：11月11日《新华日报》先刊发的是柳亚子和词。";
+      } else if (qNum === 3) {
+        tip.textContent = isCorrect ? "回答正确：柳亚子请25岁篆刻家曹立庵连夜刻制白文“毛泽东印”与朱文“润之”两方印章。" : "再想想：印章由篆刻家曹立庵连夜刻制。";
+      }
+    }
+
+    function renderPersons() {
+      const el = document.getElementById("personTabs");
+      el.innerHTML = DATA.persons.map((p, i) => `
+        <button class="person-btn ${i === personIdx ? "active" : ""}" onclick="pickPerson(${i})">${p.name}</button>
+      `).join("");
+    }
+
+    function pickPerson(i) {
+      personIdx = i;
+      renderPersons();
+      const p = DATA.persons[i];
+      document.getElementById("personCard").innerHTML = `
+        <div class="p-top">
+          <strong>${p.name}（${p.years}）</strong>
+          <span style="color:var(--cinnabar); font-weight:700;">${p.role}</span>
+        </div>
+        <p>${p.desc}</p>
+        <blockquote>${p.quote}</blockquote>
+      `;
+    }
+
+    function openZoom() {
+      const a = DATA.artifacts[activeArt];
+      document.getElementById("zoomTitle").textContent = a.title;
+      document.getElementById("zoomSub").textContent = `${a.source} ｜ ${a.desc}`;
+      document.getElementById("zoomBody").innerHTML = a.svg();
+      openModal("zoomModal");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function quickWord(w) {
+      words[w] = (words[w] || 0) + 1;
+      sessionStorage.setItem("xlsc_v9_words", JSON.stringify(words));
+      renderPoll();
+    }
+
+    function addWord() {
+      const inp = document.getElementById("wordInput");
+      const w = inp.value.trim();
+      if (!w) return;
+      quickWord(w);
+      inp.value = "";
+    }
+
+    function voteOpt(opt) {
+      votes[opt] = (votes[opt] || 0) + 1;
+      sessionStorage.setItem("xlsc_v9_votes", JSON.stringify(votes));
+      renderPoll();
+    }
+
+    function resetPoll() {
+      words = {};
+      votes = {"赠词雅谊":0,"和词唱和":0,"诗画联展":0,"报刊发表":0};
+      sessionStorage.removeItem("xlsc_v9_words");
+      sessionStorage.removeItem("xlsc_v9_votes");
+      renderPoll();
+    }
+
+    function renderPoll() {
+      const ca = document.getElementById("cloudArea");
+      const items = Object.entries(words);
+      if (items.length === 0) {
+        ca.innerHTML = `<span style="color:#776b5e; font-size:13.5px;">暂无提交——点击上方词条或输入关键词生成词云</span>`;
+      } else {
+        ca.innerHTML = items.map(([w, c]) => {
+          const sz = Math.min(32, 16 + c * 4);
+          return `<span style="font-family:var(--font-serif); font-size:${sz}px; color:${c>1?'#8f231d':'#1f1b18'}; font-weight:${c>1?700:400};">${w}(${c})</span>`;
+        }).join("");
+      }
+
+      const total = Object.values(votes).reduce((a, b) => a + b, 0);
+      document.getElementById("voteTotal").textContent = `已记录 ${total} 票`;
+      document.getElementById("voteList").innerHTML = Object.entries(votes).map(([k, v]) => {
+        const pct = total === 0 ? 0 : Math.round((v / total) * 100);
+        return `
+          <button class="vote-btn" onclick="voteOpt('${k}')">
+            <div class="vote-fill" style="width:${pct}%;"></div>
+            <div class="vote-row"><span>${k}</span><span>${v} 票 (${pct}%)</span></div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    selectRelayStep(0, false);
+    pickChapter(0);
+    pickPerson(0);
+    renderPoll();
+  </script>
+</body>
+</html>
